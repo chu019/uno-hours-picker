@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Pull an UNO card. Study that many hours. The deck decides — zero doesn't exist here.">
+<title>UNO Hours Picker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='8' fill='%23e42535' stroke='%23fff' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='17' fill='%23fff' transform='rotate(-30 32 32)'/%3E%3Ctext x='32' y='42' font-size='30' font-weight='900' text-anchor='middle' fill='%23e42535' font-family='Arial Black,Arial'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,700;0,900;1,900&family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- decorative math background -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="wrap">
+
+    <header class="head">
+      <h1 class="title"><span class="uno-logo">UNO</span><span class="sub">HOURS&nbsp;PICKER</span></h1>
+      <p class="tagline">Pull a card — study that many hours. <br>No take-backs. Zero doesn't exist. The deck doesn't negotiate.</p>
+    </header>
+
+    <section class="stage">
+      <div class="deck" id="deck" role="button" tabindex="0" aria-label="Pull a card from the deck">
+        <div class="stack-layer l3" aria-hidden="true"></div>
+        <div class="stack-layer l2" aria-hidden="true"></div>
+        <div class="stack-layer l1" aria-hidden="true"></div>
+        <div class="flipcard">
+          <div class="flipper" id="flipper">
+            <div class="face back" aria-hidden="true">
+              <div class="oval back-oval"></div>
+              <div class="back-logo">UNO<span>HOURS</span></div>
+            </div>
+            <div class="face front" id="cardFront">
+              <div class="oval front-oval"></div>
+              <span class="corner tl" id="cornerTl">?</span>
+              <span class="big" id="bigNum">?</span>
+              <span class="corner br" id="cornerBr">?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="pull-hint" id="pullHint">▲ tap the deck to pull your fate ▲</p>
+    </section>
+
+    <section class="fate hidden" id="fate" aria-live="polite">
+      <p class="fate-kicker">✦ THE DECK HAS SPOKEN ✦</p>
+      <h2 class="fate-line">You <em>MUST</em> study <span class="fate-hours" id="fateHours">?</span> hour<span id="fatePlural">s</span>.</h2>
+    </section>
+
+    <section class="timerbox hidden" id="timerbox" role="timer" aria-label="Study countdown timer">
+      <div class="digits" id="digits">00:00:00</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="meta">
+        <span id="stateLabel">The clock is armed.</span>
+        <span id="progressLabel">0m / 0m served</span>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="startBtn">▶ START STUDYING</button>
+        <button class="btn primary" id="pauseBtn" hidden>⏸ PAUSE</button>
+        <button class="btn warn" id="resetBtn" hidden>↺ RESET CLOCK</button>
+      </div>
+    </section>
+
+    <section class="donebox hidden" id="doneBox" aria-live="polite">
+      <h2 class="done-title">STUDY SESSION COMPLETE</h2>
+      <p class="done-sub">The deck is proud of you. Go rest those neurons.</p>
+      <button class="btn gold" id="newCardBtn">🂠 DRAW A NEW CARD</button>
+    </section>
+
+    <footer class="foot">the deck always wins · zero was removed for your own good · your fate survives a refresh</footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
